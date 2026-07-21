@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    .card-body {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    i {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .quantity {
+      font-weight: bold;
+    }
+
+    .unit-price {
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    .liked {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>🛒 Shopping Cart</h2>
+
+  <!-- ITEM 1 -->
+  <div class="card-body">
+    <i class="fa fa-plus-circle"></i>
+    <span class="quantity">1</span>
+    <i class="fa fa-minus-circle"></i>
+
+    <span class="unit-price">100 $</span>
+
+    <i class="fa fa-trash-alt"></i>
+    <i class="fa fa-heart"></i>
+  </div>
+
+  <!-- ITEM 2 -->
+  <div class="card-body">
+    <i class="fa fa-plus-circle"></i>
+    <span class="quantity">1</span>
+    <i class="fa fa-minus-circle"></i>
+
+    <span class="unit-price">50 $</span>
+
+    <i class="fa fa-trash-alt"></i>
+    <i class="fa fa-heart"></i>
+  </div>
+
+  <h3>Total: <span class="total">0 $</span></h3>
+
+  <script>
+    let plusBtns = document.querySelectorAll(".fa-plus-circle");
+    let minusBtns = document.querySelectorAll(".fa-minus-circle");
+    let deleteBtns = document.querySelectorAll(".fa-trash-alt");
+    let likeBtns = document.querySelectorAll(".fa-heart");
+
+    // ➕ Increase
+    plusBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        let qty = btn.nextElementSibling;
+        qty.innerText = parseInt(qty.innerText) + 1;
+        updateTotal();
+      });
+    });
+
+    // ➖ Decrease
+    minusBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        let qty = btn.previousElementSibling;
+        if (parseInt(qty.innerText) > 0) {
+          qty.innerText = parseInt(qty.innerText) - 1;
+          updateTotal();
+        }
+      });
+    });
+
+    // 🗑 Delete
+    deleteBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.closest(".card-body").remove();
+        updateTotal();
+      });
+    });
+
+    // ❤️ Like
+    likeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("liked");
+      });
+    });
+
+    // 💰 Total
+    function updateTotal() {
+      let items = document.querySelectorAll(".card-body");
+      let total = 0;
+
+      items.forEach(item => {
+        let price = parseInt(item.querySelector(".unit-price").innerText);
+        let qty = parseInt(item.querySelector(".quantity").innerText);
+        total += price * qty;
+      });
+
+      document.querySelector(".total").innerText = total + " $";
+    }
+
+    // Initialize total
+    updateTotal();
+  </script>
+
+</body>
+</html>
